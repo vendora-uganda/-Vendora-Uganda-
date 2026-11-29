@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+<title>Vendors Uganda | Buy & Sell in Uganda</title>
+<style>
+:root{--navy:#101d35;--teal:#16b8a6;--gold:#f5a623;--ink:#172238;--muted:#68758a;--bg:#f4f6fa;--line:#e5eaf1;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{background:var(--navy);color:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;font-size:13px}.topbar span:last-child{color:#b9c8dc}
+header{background:#fff;border-bottom:1px solid var(--line);padding:17px 5%;display:flex;align-items:center;gap:24px;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;line-height:1;font-weight:900;letter-spacing:-1px;color:var(--navy);white-space:nowrap}.logo b{color:var(--teal)}.logo small{display:block;font-size:10px;letter-spacing:4px;color:var(--teal);margin-top:5px}
+.search{display:flex;flex:1;max-width:650px;border:1px solid #dbe2eb;border-radius:10px;overflow:hidden;background:#fff}.search input{border:0;outline:0;padding:13px;flex:1;min-width:0}.search button{border:0;background:var(--teal);color:#fff;padding:0 20px;font-weight:700}
+.btn{border:0;border-radius:9px;padding:12px 17px;font-weight:750}.primary{background:var(--teal);color:#fff}.dark{background:var(--navy);color:#fff}.outline{border:1px solid var(--teal);background:#fff;color:#087f75}
+main{max-width:1180px;margin:auto;padding:26px 5% 60px}.hero{background:linear-gradient(115deg,#101d35,#19395a);color:#fff;border-radius:18px;padding:34px;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;align-items:center;overflow:hidden}.eyebrow{color:#71e0d2;text-transform:uppercase;font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.06;margin:12px 0}.hero p{color:#d4dfed;max-width:530px;line-height:1.6}.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 12px 18px #0005)}.hero .btn{margin-top:10px}
+.trust{display:flex;gap:22px;flex-wrap:wrap;color:#d9e5f2;font-size:12px;margin-top:18px}.trust span:before{content:"✓";color:#71e0d2;font-weight:900;margin-right:7px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 14px}.section-head h2{margin:0;font-size:22px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.cat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 8px;text-align:center;color:var(--ink);font-weight:700;font-size:13px}.cat .emoji{font-size:25px;display:block;margin-bottom:7px}.cat.active{border:2px solid var(--teal);background:#effdfa}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0}.toolbar select{padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column}.photo{height:155px;background:#e9eef4;display:grid;place-items:center;font-size:60px;color:#8290a5}.photo img{width:100%;height:100%;object-fit:cover}.card-body{padding:13px;display:flex;flex-direction:column;gap:7px;flex:1}.price{font-size:18px;font-weight:850;color:var(--navy)}.item-title{font-weight:700;line-height:1.3}.meta{font-size:12px;color:var(--muted)}.card-actions{display:flex;gap:7px;margin-top:auto;padding-top:7px}.card-actions button{flex:1;padding:9px 6px;font-size:12px}
+.empty{background:#fff;border:1px dashed #cbd5e1;padding:35px;text-align:center;border-radius:12px;color:var(--muted);grid-column:1/-1}
+.info{background:#eaf8f6;border:1px solid #c9eeea;border-radius:12px;padding:15px;margin-top:28px;font-size:13px;line-height:1.5;color:#285b58}
+footer{background:var(--navy);color:#d8e2ef;padding:30px 5%;text-align:center;font-size:13px}footer .logo{color:#fff;display:inline-block;margin-bottom:10px}
+.modal{display:none;position:fixed;inset:0;background:#091326a8;z-index:20;padding:18px;overflow:auto}.modal.show{display:grid;place-items:center}.dialog{background:#fff;width:min(560px,100%);border-radius:16px;padding:22px;max-height:92vh;overflow:auto}.dialog-head{display:flex;justify-content:space-between;align-items:center}.dialog h2{margin:0 0 16px}.close{border:0;background:#edf1f6;border-radius:50%;width:34px;height:34px;font-size:20px}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:750;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #dbe2eb;border-radius:9px;outline-color:var(--teal)}.field textarea{min-height:80px;resize:vertical}.hint{font-size:12px;color:var(--muted);line-height:1.5}.form-actions{display:flex;gap:9px;margin-top:18px}.form-actions button{flex:1}
+@media(max-width:800px){header{flex-wrap:wrap;gap:12px}.search{order:3;flex-basis:100%;max-width:none}.hero{grid-template-columns:1fr;padding:25px}.hero-art{display:none}.categories{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.topbar{padding:10px 4%;font-size:11px}header{padding:13px 4%}.logo{font-size:22px}.hero{padding:22px}.grid{gap:9px}.photo{height:125px}.card-body{padding:10px}.price{font-size:16px}.card-actions{flex-direction:column}.toolbar{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="topbar"><span>🇺🇬 Made for Uganda • Starting in Uganda</span><span>Buy smart. Sell simply.</span></div>
+<header>
+  <div class="logo">VENDORS<small>AFRICA</small></div>
+  <div class="search"><input id="searchInput" type="search" placeholder="Search products, e.g. shoes, phone..." aria-label="Search products"><button onclick="renderProducts()">Search</button></div>
+  <button class="btn primary" onclick="openModal()">＋ Post an Ad</button>
+</header>
+<main>
+  <section class="hero">
+    <div><div class="eyebrow">Every Market. One Platform.</div><h1>Find it. Buy it.<br>Sell it on Vendora.</h1><p>Discover products from sellers around Uganda. Have something to sell? Create a listing and connect with interested buyers.</p><button class="btn primary" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">Explore products</button><div class="trust"><span>Simple listings</span><span>Direct seller contact</span><span>Local marketplace</span></div></div>
+    <div class="hero-art" aria-hidden="true">🛍️</div>
+  </section>
+  <div class="section-head"><div><h2>Browse categories</h2><p>Find what you're looking for</p></div></div>
+  <section class="categories" id="categories">
+    <button class="cat active" data-cat="All" onclick="chooseCategory('All',this)"><span class="emoji">✨</span>All items</button>
+    <button class="cat" data-cat="Phones & Electronics" onclick="chooseCategory('Phones & Electronics',this)"><span class="emoji">📱</span>Electronics</button>
+    <button class="cat" data-cat="Fashion" onclick="chooseCategory('Fashion',this)"><span class="emoji">👕</span>Fashion</button>
+    <button class="cat" data-cat="Shoes & Bags" onclick="chooseCategory('Shoes & Bags',this)"><span class="emoji">👟</span>Shoes & Bags</button>
+    <button class="cat" data-cat="Home" onclick="chooseCategory('Home',this)"><span class="emoji">🛋️</span>Home</button>
+    <button class="cat" data-cat="Other" onclick="chooseCategory('Other',this)"><span class="emoji">📦</span>Other</button>
+  </section>
+  <section id="listings">
+    <div class="section-head"><div><h2>Latest listings</h2><p>Demo products show how your marketplace will look</p></div></div>
+    <div class="toolbar"><span id="resultCount" class="meta">Showing products</span><select id="sortSelect" onchange="renderProducts()"><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+  <div class="info"><strong>Buyer safety:</strong> Vendora is currently a listing and enquiry prototype. Meet sellers safely, inspect items before paying, and never share passwords or verification codes. Vendora does not process payments in this first version.</div>
+</main>
+<footer><div class="logo">VENDORS<small>AFRICA</small></div><div>Every Market. One Platform.</div><p>© <span id="year"></span> Vendors Uganda • Uganda</p><span class="hint" style="color:#b8c6d8">A new marketplace connecting buyers and sellers.</span></footer>
+
+<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="dialog">
+  <div class="dialog-head"><h2 id="modalTitle">Post a free ad</h2><button class="close" onclick="closeModal()" aria-label="Close">×</button></div>
+  <p class="hint">Add a product to this demo marketplace. Listings are saved only in this browser until a shared website database is connected.</p>
+  <form id="adForm">
+   <div class="field"><label for="title">Product name *</label><input id="title" required maxlength="65" placeholder="e.g. Samsung Galaxy phone"></div>
+   <div class="field"><label for="price">Price in UGX *</label><input id="price" required type="number" min="1" placeholder="e.g. 250000"></div>
+   <div class="field"><label for="category">Category *</label><select id="category" required><option value="">Choose category</option><option>Phones & Electronics</option><option>Fashion</option><option>Shoes & Bags</option><option>Home</option><option>Other</option></select></div>
+   <div class="field"><label for="location">Location *</label><input id="location" required placeholder="e.g. Nansana, Wakiso"></div>
+   <div class="field"><label for="description">Description</label><textarea id="description" maxlength="350" placeholder="Describe the item and its condition"></textarea></div>
+   <div class="field"><label for="photo">Product photo (optional)</label><input id="photo" type="file" accept="image/*"><div class="hint">For this demo, a photo is kept in this browser only. Use a small image.</div></div>
+   <div class="field"><label for="whatsapp">Seller WhatsApp number *</label><input id="whatsapp" required inputmode="tel" placeholder="e.g. 2567XXXXXXXX"><div class="hint">Use country code 256, without + or spaces. Only publish a number with its owner's permission.</div></div>
+   <div class="form-actions"><button type="button" class="btn outline" onclick="closeModal()">Cancel</button><button class="btn primary" type="submit">Publish listing</button></div>
+  </form>
+ </div>
+</div>
+<script>
+const demoProducts=[
+{id:'d1',title:'Wireless headphones',price:45000,category:'Phones & Electronics',location:'Kampala',description:'Demo listing — replace with a real seller advert.',emoji:'🎧',phone:'',demo:true,date:3},
+{id:'d2',title:'Classic casual sneakers',price:65000,category:'Shoes & Bags',location:'Nansana, Wakiso',description:'Demo listing — replace with a real seller advert.',emoji:'👟',phone:'',demo:true,date:2},
+{id:'d3',title:'Everyday backpack',price:38000,category:'Fashion',location:'Entebbe',description:'Demo listing — replace with a real seller advert.',emoji:'🎒',phone:'',demo:true,date:1},
+{id:'d4',title:'Small living-room table',price:95000,category:'Home',location:'Kira, Wakiso',description:'Demo listing — replace with a real seller advert.',emoji:'🪑',phone:'',demo:true,date:0}
+];
+let activeCategory='All';
+function getUserProducts(){try{return JSON.parse(localStorage.getItem('vendorsUgandaProducts')||'[]')}catch(e){return[]}}
+function money(n){return 'UGX '+Number(n).toLocaleString('en-US')}
+function chooseCategory(cat,el){activeCategory=cat;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderProducts()}
+function renderProducts(){
+ const query=document.getElementById('searchInput').value.trim().toLowerCase();
+ let all=[...getUserProducts(),...demoProducts].filter(p=>(activeCategory==='All'||p.category===activeCategory)&&(!query||(`${p.title} ${p.category} ${p.location} ${p.description||''}`).toLowerCase().includes(query)));
+ const sort=document.getElementById('sortSelect').value;
+ if(sort==='low')all.sort((a,b)=>a.price-b.price);else if(sort==='high')all.sort((a,b)=>b.price-a.price);else all.sort((a,b)=>(b.date||0)-(a.date||0));
+ document.getElementById('resultCount').textContent=`${all.length} listing${all.length===1?'':'s'} found`;
+ const grid=document.getElementById('productGrid');
+ if(!all.length){grid.innerHTML='<div class="empty">No products found. Try another search or category.</div>';return}
+ grid.innerHTML=all.map(p=>`<article class="card"><div class="photo">${p.image?`<img src="${p.image}" alt="">`:p.emoji||'📦'}</div><div class="card-body"><div class="price">${money(p.price)}</div><div class="item-title">${escapeHtml(p.title)}</div><div class="meta">📍 ${escapeHtml(p.location)} · ${escapeHtml(p.category)}</div><div class="meta">${p.demo?'Sample listing':'Seller listing'}</div><div class="card-actions"><button class="btn outline" onclick="details('${p.id}')">Details</button><button class="btn primary" onclick="contactSeller('${p.id}')">Contact</button></div></div></article>`).join('');
+}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function details(id){const p=[...getUserProducts(),...demoProducts].find(x=>x.id===id);if(!p)return;alert(`${p.title}\n${money(p.price)}\n${p.location}\n\n${p.description||'No description added.'}${p.demo?'\n\nThis is a sample listing.':''}`)}
+function contactSeller(id){const p=[...getUserProducts(),...demoProducts].find(x=>x.id===id);if(!p)return;if(!p.phone){alert('This is a sample product. Add a real listing with the seller’s permission to enable contact.');return}const msg=encodeURIComponent(`Hello, I saw your "${p.title}" listing on Vendors Uganda. Is it still available?`);window.open(`https://wa.me/${p.phone}?text=${msg}`,'_blank','noopener')}
+function openModal(){document.getElementById('adModal').classList.add('show')}
+function closeModal(){document.getElementById('adModal').classList.remove('show')}
+document.getElementById('adForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const file=document.getElementById('photo').files[0];let image='';
+ if(file){if(file.size>700000){alert('Please choose an image smaller than 700 KB for this demo.');return}image=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+ const phone=document.getElementById('whatsapp').value.replace(/\D/g,'');
+ if(!/^256\d{9}$/.test(phone)){alert('Enter a Uganda WhatsApp number in this format: 2567XXXXXXXX');return}
+ const p={id:'u'+Date.now(),title:document.getElementById('title').value.trim(),price:Number(document.getElementById('price').value),category:document.getElementById('category').value,location:document.getElementById('location').value.trim(),description:document.getElementById('description').value.trim(),phone,image,emoji:'📦',date:Date.now(),demo:false};
+ const products=getUserProducts();products.unshift(p);
+ try{localStorage.setItem('vendorsUgandaProducts',JSON.stringify(products))}catch(err){alert('Your browser storage is full. Try removing the product photo.');return}
+ e.target.reset();closeModal();activeCategory='All';document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x.dataset.cat==='All'));renderProducts();document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+ alert('Your listing has been added to this browser’s demo catalogue. It is not yet visible to other people online.');
+});
+document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')renderProducts()});
+document.getElementById('year').textContent=new Date().getFullYear();
+renderProducts();
+</script>
+</body>
+</html>
